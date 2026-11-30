@@ -1,0 +1,36 @@
+{
+  "name": "backend-recrutement-ia",
+  "version": "1.0.0",
+  "description": "Backend Express.js pour la plateforme de recrutement IA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "setup": "prisma migrate deploy && prisma generate && node prisma/seed.js",
+    "db:migrate": "prisma migrate deploy",
+    "seed": "node prisma/seed.js",
+    "test:score": "node scripts/testScore.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.8.0",
+    "nodemailer": "^9.0.3",
+    "openai": "^6.45.0",
+    "unpdf": "^1.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0",
+    "prisma": "^5.22.0"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

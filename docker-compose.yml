@@ -1,0 +1,17 @@
+# Base PostgreSQL prête à l'emploi : docker compose up -d
+# Correspond au DATABASE_URL par défaut de backend/.env.example
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: recrutement
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
